@@ -1,0 +1,62 @@
+# 8. Reorderable Priority List
+
+A task board where users reorder a list of priorities using per-item "Up" / "Down" buttons.
+The focus is on array reordering logic and keeping the data in sync with the view.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render the 3 items in their fixed initial order.
+- Task 2: Clicking an item's "Up" button moves it one position earlier (no-op for the first item).
+- Task 3: Clicking an item's "Down" button moves it one position later (no-op for the last item).
+
+The underlying data array must be reordered to match the new visual order (not just the DOM).
+
+## Data (use exactly this order)
+```json
+[
+  { "id": 1, "text": "Design homepage" },
+  { "id": 2, "text": "Set up CI pipeline" },
+  { "id": 3, "text": "Write onboarding docs" }
+]
+```
+
+## DOM contract (required so your work can be auto-checked)
+- Each item row: `data-testid="item"`, in current order.
+- The item's label inside the row: `data-testid="item-label"` (text = the item text)
+- "Up" button inside the row: `data-testid="up"`
+- "Down" button inside the row: `data-testid="down"`
+
+## Bonus tasks (optional, not auto-graded)
+- Native drag-and-drop reordering with a drop placeholder.
+- Persist the order to `localStorage`.
+- Disable Up on the first item and Down on the last.
+
+_Note: this replaces the original "Drag-and-Drop" prompt. Native HTML drag-and-drop can't be driven
+deterministically in the headless runner, so reordering is done with Up/Down buttons — same array
+reordering skill, deterministically checkable._
+
+//=== TESTS ===
+function __labels() { return Array.prototype.map.call(document.querySelectorAll('[data-testid="item-label"]'), function (e) { return e.textContent.trim(); }); }
+
+test('Task 1', async () => {
+  // Renders the items in their initial order.
+  await flush();
+  expect(__labels()).toEqual(['Design homepage', 'Set up CI pipeline', 'Write onboarding docs']);
+});
+
+test('Task 2', async () => {
+  // Clicking an item's Up button moves it one place earlier.
+  var rows = document.querySelectorAll('[data-testid="item"]');
+  await click(rows[1].querySelector('[data-testid="up"]'));
+  await flush();
+  expect(__labels()).toEqual(['Set up CI pipeline', 'Design homepage', 'Write onboarding docs']);
+});
+
+test('Task 3', async () => {
+  // Clicking an item's Down button moves it one place later.
+  var rows = document.querySelectorAll('[data-testid="item"]');
+  await click(rows[0].querySelector('[data-testid="down"]'));
+  await flush();
+  expect(__labels()).toEqual(['Design homepage', 'Set up CI pipeline', 'Write onboarding docs']);
+});

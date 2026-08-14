@@ -1,0 +1,63 @@
+# 1. Todo List
+
+Build a simple todo list. The focus is on state management and rendering, not the UI.
+
+Render your UI inside the provided `<div id="root"></div>`. You may use plain DOM JS or React
+(both React 18 and ReactDOM are available on `window`).
+
+## Core tasks (graded)
+- Task 1: On load, render the seeded todos below.
+- Task 2: Users can type in the input and click "Add" (or press Enter) to append a new todo.
+- Task 3: Each todo has a checkbox to mark it complete, which applies a strikethrough style.
+
+## Seed data (use exactly this)
+```json
+[
+  { "id": 1, "text": "Write interview questions", "completed": false },
+  { "id": 2, "text": "Review pull request", "completed": true }
+]
+```
+
+## DOM contract (required so your work can be auto-checked)
+- Text input: `data-testid="todo-input"`
+- Add button: `data-testid="add-btn"`
+- List container: `data-testid="todo-list"`
+- Each todo row: `data-testid="todo-item"`, containing the todo text and an
+  `<input type="checkbox">`.
+- A completed row must carry the attribute `data-completed="true"` (and show a strikethrough);
+  an incomplete row must have `data-completed="false"`.
+
+## Bonus tasks (optional, not auto-graded)
+- Persist add/complete/delete to `localStorage` so the list survives a refresh.
+- A "Delete" button per item.
+- A filter control (All / Active / Completed).
+
+_Note: the original prompt seeded from `localStorage`; the sandboxed runner has no storage, so
+Task 1 renders the seed array above instead. Persistence moves to the bonus list._
+
+//=== TESTS ===
+function __items() { return document.querySelectorAll('[data-testid="todo-item"]'); }
+
+test('Task 1', async () => {
+  // Renders the two seeded todos on load.
+  await flush();
+  expect(__items().length).toBe(2);
+  expect(document.querySelector('[data-testid="todo-list"]').textContent).toContain('Write interview questions');
+});
+
+test('Task 2', async () => {
+  // Typing text and clicking Add appends a new todo.
+  await type(document.querySelector('[data-testid="todo-input"]'), 'Plan sprint');
+  await click(document.querySelector('[data-testid="add-btn"]'));
+  await flush();
+  expect(__items().length).toBe(3);
+  expect(document.querySelector('[data-testid="todo-list"]').textContent).toContain('Plan sprint');
+});
+
+test('Task 3', async () => {
+  // Checking an item's checkbox marks it completed (data-completed="true").
+  var box = __items()[0].querySelector('input[type="checkbox"]');
+  await setChecked(box, true);
+  await flush();
+  expect(__items()[0].getAttribute('data-completed')).toBe('true');
+});

@@ -1,0 +1,49 @@
+# 7. Tip Calculator
+
+A tip calculator: enter a bill amount, pick a tip percentage, and see the tip and total.
+The focus is on derived calculations and keeping the UI in sync with state.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render a bill input and tip-% options; the tip and total both read 0.
+- Task 2: Entering a bill amount and selecting a tip % computes the tip amount (bill × pct ÷ 100).
+- Task 3: The total is the bill plus the tip, updated immediately.
+
+## DOM contract (required so your work can be auto-checked)
+- Bill amount input: `data-testid="bill-input"`
+- Tip-percentage buttons: `data-testid="tip-10"`, `data-testid="tip-15"`, `data-testid="tip-20"`
+- Tip amount output: `data-testid="tip-amount"` (contains only the amount)
+- Total output: `data-testid="total"` (contains only the amount)
+
+## Bonus tasks (optional, not auto-graded)
+- A "split between N people" field showing the per-person total.
+- A custom tip-% input in addition to the preset buttons.
+- Round the total to the nearest dollar (toggle).
+
+_Note: this question replaces the original "Countdown Timer" prompt, whose behavior depends on the
+real wall-clock and per-second `setInterval` ticks — not deterministically auto-checkable in the
+headless runner. The tip calculator exercises the same state → derived-value skills deterministically._
+
+//=== TESTS ===
+function __amt(sel) { var el = document.querySelector(sel); return parseFloat(String(el ? el.textContent : '').replace(/[^0-9.]/g, '')) || 0; }
+
+test('Task 1', async () => {
+  // Before entering a bill, tip and total are 0.
+  await flush();
+  expect(__amt('[data-testid="tip-amount"]')).toBe(0);
+  expect(__amt('[data-testid="total"]')).toBe(0);
+});
+
+test('Task 2', async () => {
+  // Entering a bill and selecting a tip % computes the tip amount.
+  await type(document.querySelector('[data-testid="bill-input"]'), '100');
+  await click(document.querySelector('[data-testid="tip-20"]'));
+  await flush();
+  expect(__amt('[data-testid="tip-amount"]')).toBe(20);
+});
+
+test('Task 3', async () => {
+  // The total is the bill plus the tip.
+  expect(__amt('[data-testid="total"]')).toBe(120);
+});

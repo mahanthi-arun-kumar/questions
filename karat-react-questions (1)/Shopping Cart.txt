@@ -1,0 +1,113 @@
+/*
+ * This question will have basic code available. Based on the requirements/bugs you will have to write new functions or modify existing ones
+ * You will have to write basic HTML to show your working Vanilla JS code. Basic CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML/CSS just to showcase the working javascript functionality.
+*/
+
+/*
+We have a cart page where users can add products to their carts. Recently we got complaints that it doesn't work as expected.
+
+We identified the following issues that need fixing:
+- We have a total of five products, but for some reason, not all of them always load, and when they do, they load slowly, one by one. We need to improve this and load all products at once.
+- The "Remove from cart" button should remove the product from the cart, but it currently doesn't.
+
+Before fixing any issue, please, identify it and explain why it's an issue.
+
+Note: You cannot modify the createProduct function.
+*/
+
+async function initProductsAndEmptyCart() {
+  const maxProducts = 5;
+
+  const products = document.getElementById("products");
+
+  for (var i = 1; i <= maxProducts; i++) {
+      const product = await createProduct(i);
+      products.appendChild(product);
+  }
+}
+
+function createCartProduct(i) {
+  const newProduct = document.createElement("div");
+  const countTitle = document.createElement("div");
+  const count = document.createElement("span");
+  const title = document.createElement("h3");
+
+  title.innerText = `Product #${i}`;
+  countTitle.innerText = "Count: ";
+  newProduct.classList.add("product");
+  newProduct.setAttribute("id", `product-${i}-count`);
+  count.classList.add("count");
+  count.innerText = "1";
+
+  newProduct.appendChild(title);
+  newProduct.appendChild(countTitle);
+  newProduct.appendChild(count);
+
+  const btn = createBtn(i, true);
+
+  newProduct.appendChild(btn);
+
+  return newProduct;
+}
+
+function createBtn(i, isRemoveButton) {
+  const btn = document.createElement("button");
+  btn.innerText = isRemoveButton ? "Remove from cart" : "Add to cart";
+
+  btn.onclick = () => {
+      const cart = document.getElementById("cart");
+      const emptyCart = document.querySelector(`.empty-cart`);
+
+      if (isRemoveButton) {
+        Object.assign({}, cart);
+        if (cart.children.length === 1) {
+          emptyCart.classList.remove("hidden");
+        }
+        return;
+      }
+
+      let cartProduct = document.getElementById(`product-${i}-count`);
+
+      if (cartProduct !== null) {
+        const count = cartProduct.querySelector("span");
+        count.innerText = (+count.innerText + 1).toString();
+      } else {
+        const newProduct = createCartProduct(i);
+        cart.appendChild(newProduct);
+      }
+
+      if (!emptyCart.classList.contains("hidden")) {
+        emptyCart.classList.add("hidden");
+      }
+  };
+
+  return btn;  
+}
+
+// do not modify this function
+function createProduct(i) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const existingProduct = document.getElementById(`product-${i}`);
+
+      if (existingProduct !== null) {
+        reject("product already exists");
+      }
+
+      const product = document.createElement("div");
+      const title = document.createElement("h3");
+      const addToCartBtn = createBtn(i);
+
+      product.classList.add("product");
+      title.innerText = `Product #${i}`;
+      product.setAttribute("id", `product-${i}`);
+      product.appendChild(title);
+      product.appendChild(addToCartBtn);
+
+      resolve(product); 
+    }, 500);
+  });
+}
+
+initProductsAndEmptyCart();

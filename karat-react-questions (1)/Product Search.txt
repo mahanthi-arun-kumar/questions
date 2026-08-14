@@ -1,0 +1,61 @@
+# 2. Product Search Filter
+
+A product catalog page with a search box that filters results as the user types.
+The focus is on fetch and efficient client-side filtering.
+
+Render your UI inside `<div id="root"></div>`. Fetch from any URL (e.g. `/api/products`) — the
+runner serves the mock dataset below to every `fetch` call. The response shape is
+`{ "products": [ ... ] }`.
+
+## Core tasks (graded)
+- Task 1: On load, fetch and render all products in a list.
+- Task 2: Typing in the search input filters the rendered list by product title
+  (case-insensitive substring match).
+- Task 3: When the filter matches nothing, show a "No results found" message.
+
+## DOM contract (required so your work can be auto-checked)
+- Search input: `data-testid="search-input"`
+- Product list container: `data-testid="product-list"`
+- Each product row: `data-testid="product-item"` (its text includes the product title)
+- No-results message element: `data-testid="no-results"` — present in the DOM **only** when the
+  filtered list is empty.
+
+## Bonus tasks (optional, not auto-graded)
+- Debounce the filter by ~300ms so it doesn't re-run on every keystroke.
+- Highlight the matching substring within each title.
+- Show a loading indicator during the initial fetch and handle fetch errors.
+
+_Note: the original prompt's Task 3 was a ~300ms debounce (timing-based, not deterministically
+auto-checkable); it moves to the bonus list and the "No results" message becomes Task 3._
+
+//=== MOCK ===
+{
+  "products": [
+    { "id": 1, "title": "Essence Mascara Lash Princess" },
+    { "id": 2, "title": "Eyeshadow Palette with Mirror" },
+    { "id": 3, "title": "Powder Canister" }
+  ]
+}
+
+//=== TESTS ===
+function __prod() { return document.querySelectorAll('[data-testid="product-item"]'); }
+
+test('Task 1', async () => {
+  // Fetches and renders all products on load.
+  await waitFor(function () { return __prod().length === 3; });
+  expect(__prod().length).toBe(3);
+});
+
+test('Task 2', async () => {
+  // Typing filters the list by title (case-insensitive substring).
+  await type(document.querySelector('[data-testid="search-input"]'), 'eye');
+  await waitFor(function () { return __prod().length === 1; });
+  expect(document.querySelector('[data-testid="product-list"]').textContent.toLowerCase()).toContain('eyeshadow');
+});
+
+test('Task 3', async () => {
+  // No matches shows the no-results message.
+  await type(document.querySelector('[data-testid="search-input"]'), 'zzzzz');
+  await waitFor(function () { return __prod().length === 0; });
+  expect(document.querySelector('[data-testid="no-results"]')).toBeTruthy();
+});

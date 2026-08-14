@@ -1,0 +1,55 @@
+# 6. Star Rating Widget
+
+A clickable 5-star rating input for a product page.
+The focus is on event delegation and click state handling.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render 5 stars, all unselected (empty), with a numeric rating of 0.
+- Task 2: Clicking a star "locks in" that rating — that star and all stars before it stay filled.
+- Task 3: Show the numeric rating and keep it in sync (clicking a lower star reduces the rating).
+
+## DOM contract (required so your work can be auto-checked)
+- 5 star elements, each `data-testid="star"` (rendered left-to-right, index 0..4).
+- A star currently shown filled carries `data-on="true"`; an empty star `data-on="false"`.
+- The numeric rating element: `data-testid="rating-value"` (its text contains the number, 0..5).
+
+## Bonus tasks (optional, not auto-graded)
+- Hover preview: hovering a star highlights it and all before it; leaving resets to the confirmed
+  rating.
+- Support an initial saved rating (e.g. `{ "savedRating": 3 }`).
+- Keyboard support: arrow keys adjust, Enter/Space confirms.
+
+_Note: the original prompt's Task 2 was hover-preview highlighting. Dispatched hover events don't
+fire React's synthetic mouse-enter/leave reliably in the headless runner, so hover moves to the
+bonus list and click-to-confirm is the graded behavior._
+
+//=== TESTS ===
+function __stars() { return document.querySelectorAll('[data-testid="star"]'); }
+function __onCount() { return document.querySelectorAll('[data-testid="star"][data-on="true"]').length; }
+function __rating() { return parseInt(String(document.querySelector('[data-testid="rating-value"]').textContent).replace(/[^0-9]/g, ''), 10) || 0; }
+
+test('Task 1', async () => {
+  // 5 stars, none filled, rating 0.
+  await flush();
+  expect(__stars().length).toBe(5);
+  expect(__onCount()).toBe(0);
+  expect(__rating()).toBe(0);
+});
+
+test('Task 2', async () => {
+  // Clicking the 3rd star confirms a rating of 3 (3 stars filled).
+  await click(__stars()[2]);
+  await flush();
+  expect(__onCount()).toBe(3);
+  expect(__rating()).toBe(3);
+});
+
+test('Task 3', async () => {
+  // Clicking a lower star reduces the rating (2 stars filled).
+  await click(__stars()[1]);
+  await flush();
+  expect(__onCount()).toBe(2);
+  expect(__rating()).toBe(2);
+});

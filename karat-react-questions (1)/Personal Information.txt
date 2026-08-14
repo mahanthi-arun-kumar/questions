@@ -1,0 +1,115 @@
+/*
+ * This question will have basic code available. Based on the requirements/bugs you will have to write new functions or modify existing ones
+ * You will have to write basic HTML to show your working Vanilla JS code. Basic CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML/CSS just to showcase the working javascript functionality.
+*/
+
+We have a form where users submit their personal information. Recently we got complaints that it doesn't work as expected.
+
+We identified the following issues that need fixing:
+
+- All invalid inputs get highlighted when clicking on the Submit button. The disabled inputs should not get highlighted: Email, "Phone Number" and "Company Name".
+
+- When the "Is Employed" checkbox is checked, the "Company Name" input gets enabled, and the user can now type a value there. Upon submission, if the "Company Name" is enabled and empty, it should be highlighted.
+
+- When the "Is Employed" checkbox is unchecked, the "Company Name" input should reset its value and be emptied. Currently, it does not. 
+
+- When the "Is Employed" checkbox is checked, the "I Have Active Income" checkbox radio button within "My Income Sources" radio buttons should be selected. Additionally, the radio buttons should be disabled for selection.
+
+- When the "Is Employed" checkbox is unchecked, the radio buttons become selectable again. They should select the value that had been selected before checking "Is Employed".
+
+*/
+
+ 
+
+const isEmployed = document.querySelector("input[type=checkbox]");
+
+ 
+
+isEmployed.addEventListener('change', function() {
+
+  const companyName = document.getElementById("companyName");
+
+  companyName.disabled = !companyName.disabled;
+
+});
+
+ 
+
+function isValid(value) {
+
+  if (!(/^[a-z0-9]+$/i).test(value)) {
+
+    return false;
+
+  }
+
+  
+
+  if (value.length > 10 || value.length < 3) {
+
+    return false;
+
+  }
+
+  
+
+  return true;
+
+}
+
+ 
+
+const inputs = document.querySelectorAll("input:not([type=checkbox])");
+
+ 
+
+inputs.forEach(input => {
+
+  input.addEventListener('change', function() {
+
+    if (isValid(input.value)) {
+
+      input.parentElement.classList.remove("invalid");
+
+    } else {
+
+      input.parentElement.classList.add("invalid");
+
+    }
+
+  });
+
+});
+
+ 
+
+const submitBtn = document.getElementById("submitBtn");
+
+ 
+
+submitBtn.onclick = () => {
+
+    const inputs = document.querySelectorAll("input:not([type=checkbox])");
+
+ 
+
+    inputs.forEach(input => {
+
+       const companyName = document.getElementById("companyName");
+
+       const isDisable = companyName.disabled;
+
+        if (isDisable && isValid(input.value)) {
+
+          input.parentElement.classList.remove("invalid");
+
+        } else {
+
+          input.parentElement.classList.add("invalid");
+
+        }
+
+    });
+
+};

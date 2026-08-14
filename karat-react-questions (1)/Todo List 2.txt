@@ -1,0 +1,27 @@
+/*
+ * Here we will have to write a program that fetches todos from an api given by the interviewer. 
+ * The focus will be on the API endpoint and especially the query parameter.
+ * You will have to write basic HTML to show your working Vanilla JS code. No CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML just to showcase the javascript functionality.
+ * You will be given a dummy response so that you write code accordingly.
+ * Here are the basic requirements:
+    * User should be able to see/fetch a todo list.
+    * The response contains a total of 10 todos.
+    * Todo list response will have a userId. Based on that create separate UI blocks for each user.
+    * Each block should display the userId as the title and the corresponding list of todos.
+*/
+
+
+It returns the following structure:
+{
+  "todos": [
+    {
+      "id": 1,
+      "todo": "Do something nice for someone I care about",
+      "completed": true,
+      "userId": 26
+    }
+  ]
+}
+
+

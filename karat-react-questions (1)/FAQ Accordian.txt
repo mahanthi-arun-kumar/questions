@@ -1,0 +1,57 @@
+# 3. FAQ Accordion
+
+An FAQ section where clicking a question reveals its answer.
+The focus is on event handling and toggling state without a framework.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render 3 FAQ items, each showing only the question (answer hidden).
+- Task 2: Clicking a question toggles its answer open/closed.
+- Task 3: Add an open/closed visual indicator (e.g. a "+"/"–" icon) that updates on toggle.
+
+## Data (use exactly this)
+```json
+[
+  { "id": 1, "question": "What is your return policy?", "answer": "Items can be returned within 30 days." },
+  { "id": 2, "question": "Do you ship internationally?", "answer": "Yes, to over 50 countries." },
+  { "id": 3, "question": "How do I track my order?", "answer": "Use the tracking link emailed after purchase." }
+]
+```
+
+## DOM contract (required so your work can be auto-checked)
+- Each item wrapper: `data-testid="faq-item"`
+- Question (clickable): `data-testid="faq-question"` (text = the question)
+- Answer: `data-testid="faq-answer"` — rendered in the DOM **only** when that item is open
+  (collapse by removing it from the DOM, not just hiding with CSS).
+- An open item wrapper must carry `data-open="true"`.
+
+## Bonus tasks (optional, not auto-graded)
+- Only one item open at a time.
+- Animate open/close with a CSS transition.
+- Keyboard accessibility: focusable, toggle on Enter/Space, `aria-expanded`.
+
+//=== TESTS ===
+function __q() { return document.querySelectorAll('[data-testid="faq-question"]'); }
+function __a() { return document.querySelectorAll('[data-testid="faq-answer"]'); }
+
+test('Task 1', async () => {
+  // 3 questions, every answer collapsed (not in the DOM).
+  await flush();
+  expect(__q().length).toBe(3);
+  expect(__a().length).toBe(0);
+});
+
+test('Task 2', async () => {
+  // Clicking a question reveals its answer; clicking again hides it.
+  await click(__q()[0]);
+  expect(__a().length).toBe(1);
+  await click(__q()[0]);
+  expect(__a().length).toBe(0);
+});
+
+test('Task 3', async () => {
+  // An open item exposes the open indicator (data-open="true").
+  await click(__q()[0]);
+  expect(document.querySelectorAll('[data-testid="faq-item"]')[0].getAttribute('data-open')).toBe('true');
+});

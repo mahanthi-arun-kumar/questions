@@ -1,0 +1,26 @@
+/*
+ * A social media site you are working on is looking to add a real-time notification system to display new user comments.
+ * The focus will be on the API endpoint and especially the query parameters.
+ * You will have to write basic HTML to show your working Vanilla JS code. Basic CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML/CSS just to showcase the working javascript functionality.
+ * You will be given a dummy response so that you write code accordingly.
+ * Here are the basic requirements:
+    * When the page loads, display the first 5 comments.
+    * Check for new comments every 5 seconds and display them without refreshing the page.
+    * Highlight new comments with a different background color for exactly 5 seconds after they are added.
+    * Remove the highlight from previous new comments after 5 seconds have elapsed.
+    * To simulate new comments, use the 'skip' parameter by incrementing the value passed to it.
+*/
+ 
+You can use this endpoint to fetch comments for testing: https://dummyjson.com/comments?limit=5. 
+
+Each comment has the following structure:
+{
+  "comments": [
+    {
+      "id": 1,
+      "body": "You have a new follower!",
+    }
+  ]
+}
+ 

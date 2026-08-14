@@ -1,0 +1,16 @@
+/*
+ * Here we will have to write a program that can search data based on the given API.
+ * You will have to write basic HTML to show your working Vanilla JS code. No CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The API will be provided by the interviewer.
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML just to showcase the javascript functionality.
+ * Here are the basic requirements:
+    * Add a search input field.
+    * On search, call the API with the entered query.
+    * Display the returned data.
+    * If the API returns no results, show: No data found.
+    * After displaying the results, filter them by category.
+    * The category filter should support values like Samsung and iPhone.
+    * Show only the matching filtered results
+*/
+
+Build a search feature using the API endpoint https://dummyjson.com/todos?limit=125&q=${query}.

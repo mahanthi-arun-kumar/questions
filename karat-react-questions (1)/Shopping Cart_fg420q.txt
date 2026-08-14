@@ -1,0 +1,62 @@
+# 10. Shopping Cart with Live Totals
+
+A mini cart that lets users adjust item quantities and see the total update live.
+The focus is on state management and derived calculations.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render the 3 cart items, each showing name, unit price, and quantity.
+- Task 2: Each item has "+" and "–" buttons that increment/decrement its quantity (minimum 1).
+- Task 3: A running total (sum of price × quantity across all items) is displayed and updates
+  immediately on any quantity change.
+
+## Data (use exactly this)
+```json
+[
+  { "id": 1, "name": "Wireless Mouse", "price": 25.0, "quantity": 2 },
+  { "id": 2, "name": "Mechanical Keyboard", "price": 60.0, "quantity": 1 },
+  { "id": 3, "name": "USB-C Hub", "price": 20.0, "quantity": 3 }
+]
+```
+Starting total = 25×2 + 60×1 + 20×3 = **170**.
+
+## DOM contract (required so your work can be auto-checked)
+- Each cart row: `data-testid="cart-item"`
+- Quantity display inside the row: `data-testid="qty"` (contains the number)
+- Increment button inside the row: `data-testid="inc"`
+- Decrement button inside the row: `data-testid="dec"`
+- Cart total element: `data-testid="cart-total"` (contains only the total amount)
+
+## Bonus tasks (optional, not auto-graded)
+- A "Remove" button per item.
+- A 10% discount once the total exceeds $100, shown on its own line.
+- Prevent going below quantity 1 with a confirm-to-remove prompt.
+
+//=== TESTS ===
+function __amt(el) { return parseFloat(String(el ? el.textContent : '').replace(/[^0-9.]/g, '')) || 0; }
+function __qty(row) { return parseInt(String(row.querySelector('[data-testid="qty"]').textContent).replace(/[^0-9]/g, ''), 10) || 0; }
+function __rows() { return document.querySelectorAll('[data-testid="cart-item"]'); }
+
+test('Task 1', async () => {
+  // Renders the cart with a correct starting total.
+  await flush();
+  expect(__rows().length).toBe(3);
+  expect(__amt(document.querySelector('[data-testid="cart-total"]'))).toBe(170);
+});
+
+test('Task 2', async () => {
+  // Increasing an item's quantity updates the total.
+  await click(__rows()[0].querySelector('[data-testid="inc"]'));
+  await flush();
+  expect(__qty(__rows()[0])).toBe(3);
+  expect(__amt(document.querySelector('[data-testid="cart-total"]'))).toBe(195);
+});
+
+test('Task 3', async () => {
+  // Decreasing an item's quantity updates the total again.
+  await click(__rows()[0].querySelector('[data-testid="dec"]'));
+  await flush();
+  expect(__qty(__rows()[0])).toBe(2);
+  expect(__amt(document.querySelector('[data-testid="cart-total"]'))).toBe(170);
+});

@@ -1,0 +1,61 @@
+# 4. Tabbed Content Panel
+
+A product detail page with tabs for "Description", "Specs", and "Reviews".
+The focus is on DOM manipulation and managing active/inactive UI state.
+
+Render your UI inside `<div id="root"></div>`.
+
+## Core tasks (graded)
+- Task 1: On load, render 3 tab buttons and show the content panel for the first tab by default.
+- Task 2: Clicking a tab button shows its content panel and hides the others.
+- Task 3: The active tab button has a distinct state reflecting the current selection.
+
+## Data (use exactly this)
+```json
+{
+  "Description": "A durable, water-resistant hiking backpack with 40L capacity.",
+  "Specs": "Weight: 1.2kg | Capacity: 40L | Material: Ripstop nylon",
+  "Reviews": "4.5/5 stars based on 128 reviews."
+}
+```
+Render the tabs in this order: Description, Specs, Reviews.
+
+## DOM contract (required so your work can be auto-checked)
+- Tab buttons: `data-testid="tab"` (3 of them, label = the tab name)
+- Active content panel: `data-testid="tab-panel"` — exactly **one** in the DOM at a time,
+  showing the active tab's content.
+- Each tab button carries `data-active="true"` when selected, otherwise `data-active="false"`.
+
+## Bonus tasks (optional, not auto-graded)
+- Arrow-key navigation between tabs.
+- Reflect the selected tab in the URL (hash/query) so a refresh preserves it.
+- Lazy-load a tab's content the first time it's opened, then cache it.
+
+//=== TESTS ===
+function __tabs() { return document.querySelectorAll('[data-testid="tab"]'); }
+function __panel() { return document.querySelector('[data-testid="tab-panel"]'); }
+
+test('Task 1', async () => {
+  // First tab active by default; one panel showing its content.
+  await flush();
+  expect(__tabs().length).toBe(3);
+  expect(document.querySelectorAll('[data-testid="tab-panel"]').length).toBe(1);
+  expect(__panel().textContent).toContain('water-resistant hiking backpack');
+  expect(__tabs()[0].getAttribute('data-active')).toBe('true');
+});
+
+test('Task 2', async () => {
+  // Clicking a tab shows its panel and hides the others.
+  await click(__tabs()[1]);
+  await flush();
+  expect(document.querySelectorAll('[data-testid="tab-panel"]').length).toBe(1);
+  expect(__panel().textContent).toContain('Ripstop nylon');
+});
+
+test('Task 3', async () => {
+  // The active tab is marked and only one is active.
+  await click(__tabs()[2]);
+  await flush();
+  expect(__tabs()[2].getAttribute('data-active')).toBe('true');
+  expect(__tabs()[0].getAttribute('data-active')).toBe('false');
+});

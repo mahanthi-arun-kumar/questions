@@ -1,0 +1,29 @@
+/*
+ * Here we will have to write a program that fetches todos from an api given by the interviewer. 
+ * The focus will be on the API endpoint and especially the query parameter.
+ * You will have to write basic HTML to show your working Vanilla JS code. No CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML just to showcase the javascript functionality.
+ * You will be given a dummy response so that you write code accordingly.
+ * Here are the basic requirements:
+    * User should be able to see first 20 todos as soon as they see the UI
+    * User should have a button "Load more" clicking on it should load next 20 todos
+    * Interviewer may ask to change the default 20 limit to 100
+    * As per the dummy response you can see the userId is available so as an additional task you might need to implement a filter on UI that can show todos based on their userId
+*/
+
+
+Use this endpoint URL to get the todos: https://dummyjson.com/todos?limit=20&skip=0.
+
+You may change the skip and limit query params to load new todos. The endpoint will return the following structure with a total of 20 todos:
+{
+  "todos": [
+    {
+      "id": 1,
+      "todo": "Do something nice for someone I care about",
+      "completed": true,
+      "userId": 26
+    },
+  ],
+}
+
+Alternative task - Render todos based on user's id

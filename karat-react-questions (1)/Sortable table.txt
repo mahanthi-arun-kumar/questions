@@ -1,0 +1,55 @@
+# 5. Sortable Data Table
+
+An admin table that displays users and sorts them by column.
+The focus is on array sorting logic and re-rendering the DOM.
+
+Render your UI inside `<div id="root"></div>`. Fetch from any URL (e.g. `/api/users`) — the runner
+serves the mock dataset below to every `fetch` call. The response shape is `{ "users": [ ... ] }`.
+
+## Core tasks (graded)
+- Task 1: On load, fetch and render the users into a table with columns Name, Age, Email
+  (Name = `firstName`).
+- Task 2: Clicking the Name header sorts the rows by name, ascending.
+- Task 3: Clicking the Name header again reverses the sort (descending).
+
+## DOM contract (required so your work can be auto-checked)
+- Each table row: `data-testid="user-row"`
+- The name cell in each row: `data-testid="user-name"` (text = the user's first name)
+- Clickable Name column header: `data-testid="sort-name"`
+
+## Bonus tasks (optional, not auto-graded)
+- A sort-direction arrow on the active column.
+- A text input that filters rows by name, independent of sort.
+- Correct numeric sort for Age vs. alphabetical for Name.
+
+//=== MOCK ===
+{
+  "users": [
+    { "id": 2, "firstName": "Michael", "age": 35, "email": "michael@example.com" },
+    { "id": 1, "firstName": "Emily", "age": 28, "email": "emily@example.com" },
+    { "id": 3, "firstName": "Sophia", "age": 22, "email": "sophia@example.com" }
+  ]
+}
+
+//=== TESTS ===
+function __names() { return Array.prototype.map.call(document.querySelectorAll('[data-testid="user-name"]'), function (e) { return e.textContent.trim(); }); }
+
+test('Task 1', async () => {
+  // Fetches and renders all users on load.
+  await waitFor(function () { return document.querySelectorAll('[data-testid="user-row"]').length === 3; });
+  expect(document.querySelectorAll('[data-testid="user-row"]').length).toBe(3);
+});
+
+test('Task 2', async () => {
+  // Clicking the Name header sorts ascending.
+  await click(document.querySelector('[data-testid="sort-name"]'));
+  await flush();
+  expect(__names()).toEqual(['Emily', 'Michael', 'Sophia']);
+});
+
+test('Task 3', async () => {
+  // Clicking again sorts descending.
+  await click(document.querySelector('[data-testid="sort-name"]'));
+  await flush();
+  expect(__names()).toEqual(['Sophia', 'Michael', 'Emily']);
+});

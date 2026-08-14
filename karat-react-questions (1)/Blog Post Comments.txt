@@ -1,0 +1,26 @@
+/*
+ * While working on the website for a blog you decide to add a simple comment section. This comment section will allow users to make comments on posts, and edit those comments.
+ * The focus will be on the API endpoint and especially the query parameters.
+ * You will have to write basic HTML to show your working Vanilla JS code. Basic CSS requried. You will be given a basic editor that will have no smart features. The editor will look like "CodePen"
+ * The focus is on working vanilla js. There will be no focus on the UI design. You will have to write basic HTML/CSS just to showcase the working javascript functionality.
+ * You will be given a dummy response so that you write code accordingly.
+ * Here are the basic requirements:
+    * When run, the page should load 3 comments. The ability to load more than 3 comments is not required at this time.
+    * Users can click on a comment to open the edit feature.
+    * In edit mode, there is a "Save" button to the right of the comment.
+    * Clicking "Save" should return the comment to view mode with the edits applied.
+    * Only one comment can be editable at a time. Clicking to edit another comment should discard any unsaved changes to the previously edited comment.
+    * There should be a "Cancel" button to discard the current edit and return to view mode.
+/*
+
+ 
+This endpoint can be used to fetch comments for a blog post to test your development: https://dummyjson.com/posts/1/comments?limit=3. Each comment has the following structure:
+{
+  "comments": [
+    {
+      "id": 1,
+      "userId": 2,
+      "body": "This is a comment."
+    }
+  ]
+}

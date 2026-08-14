@@ -1,0 +1,63 @@
+# 9. Autocomplete Search Box
+
+A header search box that suggests matching items as the user types.
+The focus is on fetch-driven UI state and open/close behavior.
+
+Render your UI inside `<div id="root"></div>`. Fetch from any URL (e.g. `/api/search?q=...`) — the
+runner serves the mock dataset below to every `fetch` call. The response shape is
+`{ "products": [ ... ] }`; use each product's `title` as the suggestion label.
+
+## Core tasks (graded)
+- Task 1: Typing 2+ characters into the input fetches and shows up to 3 matching suggestions in a
+  dropdown.
+- Task 2: Clicking a suggestion fills the input with that value and closes the dropdown.
+- Task 3: Clicking anywhere outside the input/dropdown closes the dropdown.
+
+## DOM contract (required so your work can be auto-checked)
+- Text input: `data-testid="autocomplete-input"`
+- Each suggestion: `data-testid="suggestion"` — its text is exactly the suggestion label, and
+  clicking it sets the input's value to that same label.
+- Suggestions are in the DOM only while the dropdown is open (collapse by removing them).
+
+## Bonus tasks (optional, not auto-graded)
+- Arrow Up/Down to move a highlight through suggestions; Enter to select.
+- Debounce the fetch so it doesn't fire on every keystroke.
+- Ignore a stale in-flight response when a newer keystroke has fired.
+
+//=== MOCK ===
+{
+  "products": [
+    { "id": 1, "title": "iPhone 9" },
+    { "id": 2, "title": "iPhone X" },
+    { "id": 3, "title": "Samsung Universe 9" }
+  ]
+}
+
+//=== TESTS ===
+function __sug() { return document.querySelectorAll('[data-testid="suggestion"]'); }
+
+test('Task 1', async () => {
+  // Typing 2+ characters fetches and shows suggestions.
+  await type(document.querySelector('[data-testid="autocomplete-input"]'), 'ip');
+  await waitFor(function () { return __sug().length >= 1; });
+  expect(__sug().length).toBeGreaterThanOrEqual(1);
+});
+
+test('Task 2', async () => {
+  // Clicking a suggestion fills the input and closes the dropdown.
+  var text = __sug()[0].textContent.trim();
+  await click(__sug()[0]);
+  await flush();
+  expect(document.querySelector('[data-testid="autocomplete-input"]').value).toBe(text);
+  await waitFor(function () { return __sug().length === 0; });
+  expect(__sug().length).toBe(0);
+});
+
+test('Task 3', async () => {
+  // Clicking outside the component closes the dropdown.
+  await type(document.querySelector('[data-testid="autocomplete-input"]'), 'ip');
+  await waitFor(function () { return __sug().length >= 1; });
+  await click(document.body);
+  await waitFor(function () { return __sug().length === 0; });
+  expect(__sug().length).toBe(0);
+});
